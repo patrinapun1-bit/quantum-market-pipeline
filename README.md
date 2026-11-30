@@ -10,6 +10,7 @@ It combines Python, SQL, R, Qiskit, and GitHub Actions to answer two questions:
 2. Can a quantum algorithm (**QAOA**) select a better portfolio than a classical optimization method?
 
 **Live dashboard:** [Quantum-Sector Market Analytics](https://01a1383a-56b3-4267-e21e-7386c0905934.share.connect.posit.cloud)
+
 ![Dashboard preview](dashboard_screenshot.png)
 ---
 
@@ -102,13 +103,6 @@ The validation layer flagged 14 single-day price moves above 20%, all in the qua
 
 ---
 
-
-### Data quality
-
-The validation layer flagged 14 single-day price moves above 20%, all in the quantum stocks and none in the benchmarks. A typo in a benchmark `sector` label was also caught during analysis and corrected.
-
----
-
 ## Database Schema
 
 ```text
@@ -132,7 +126,18 @@ Daily market data is checked before it is trusted. Price movements greater than 
 - Quantum computing companies have short trading histories.
 - Forecasts are descriptive and are not trading signals.
 - With only four assets, classical optimization matches or beats QAOA.
-- The database runs on a free tier that powers off after inactivity. Scheduled runs or the dashboard can fail until it is restarted.
-      - The live database runs on Aiven's free tier, which powers off when inactive. When it's offline, the dashboard automatically falls back to a saved data snapshot (shown with a note), so it always loads. The daily pipeline needs the database powered on to pull new data.
+- The live database runs on Aiven's free tier, which powers off when inactive. When it's offline, the dashboard falls back to a saved data snapshot (shown with a note), so it always loads. The daily pipeline needs the database powered on to pull new data.
 - Educational and portfolio project, not investment advice.
 
+---
+
+## Run it yourself
+
+```bash
+pip install -r requirements.txt
+# create a .env file with DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
+mysql < schema.sql          # create the tables
+python pull_data.py         # ingest + validate prices
+python quantum_optimization.py
+Rscript analysis.R
+```
