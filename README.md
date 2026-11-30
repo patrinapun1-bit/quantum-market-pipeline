@@ -136,7 +136,7 @@ Daily market data is checked before it is trusted. Price movements greater than 
 ```bash
 pip install -r requirements.txt
 # create a .env file with DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
-mysql < schema.sql          # create the tables
+# run schema.sql against your MySQL database to create the tables
 python pull_data.py         # ingest + validate prices
 python quantum_optimization.py
 Rscript analysis.R
