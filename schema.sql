@@ -28,7 +28,7 @@ CREATE TABLE daily_prices (
         issue_type VARCHAR(50), 
         note TEXT, 
         resolved BOOLEAN DEFAULT FALSE, 
-        FOREIGN KEY(ticker) REFERENCES tickers(ticker) 
+        FOREIGN KEY(ticker) REFERENCES tickers(ticker), 
         UNIQUE KEY unique_issue (ticker, price_date, issue_type)
         
         ); 
